@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0 — 21/12/2026
+
+Primeira versão.
+
+- Visão geral, Processos, Desempenho, Armazenamento e Sistema.
+- Leitura direta de `/proc` e `/sys` em thread auxiliar, só do que a seção aberta mostra; parada
+  total quando a janela está minimizada ou fora da vista.
+- Memória em RSS, PSS ou USS; agrupamento por aplicativo.
+- Encerramento com confirmação, protegido contra reutilização de PID.
+- `.desktop`, ícone, `--help` e `--version`.

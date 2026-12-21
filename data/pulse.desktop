@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Pulse
+GenericName=System Monitor
+GenericName[pt_BR]=Monitor de sistema
+Comment=Lightweight system monitor for Perspicio OS
+Comment[pt_BR]=Monitor de sistema leve do Perspicio OS
+Exec=pulse
+TryExec=pulse
+Icon=pulse
+Terminal=false
+StartupNotify=true
+StartupWMClass=pulse
+Categories=System;Monitor;
+Keywords=cpu;memory;process;task manager;monitor;performance;memória;processos;gerenciador de tarefas;desempenho;disco;rede;

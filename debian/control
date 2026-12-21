@@ -1,0 +1,36 @@
+Source: pulse
+Section: utils
+Priority: optional
+Maintainer: Perspicio OS <contato@perspicio.invalid>
+Build-Depends: debhelper-compat (= 13),
+               cmake (>= 3.21),
+               ninja-build,
+               qt6-base-dev (>= 6.7),
+               qt6-declarative-dev (>= 6.7),
+               qt6-declarative-dev-tools (>= 6.7)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/PerspicioOS/pulse
+Vcs-Git: https://github.com/PerspicioOS/pulse.git
+
+Package: pulse
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+         qml6-module-qtquick,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-window,
+         qml6-module-qtquick-templates,
+         qml6-module-qtqml-workerscript,
+         qml6-module-perspicio-ui (>= 0.1.0),
+         qml6-module-perspicio-ui (<< 0.2~),
+         qt6-svg-plugins
+Recommends: pci.ids
+Description: monitor de sistema leve do Perspicio OS
+ Mostra o uso de CPU, memória, disco, rede, placa de vídeo e temperaturas,
+ os discos e partições, os dados do computador e a lista de processos, que
+ podem ser encerrados com confirmação. Lê /proc e /sys diretamente, sem
+ serviços em segundo plano, e para de trabalhar quando está minimizado.
+ .
+ Sem telemetria e sem internet. Instalar o Pulse não remove nem substitui
+ o Monitor do Sistema do KDE.
