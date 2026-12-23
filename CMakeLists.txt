@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(Pulse VERSION 0.1.0 LANGUAGES CXX
+project(Pulse VERSION 0.1.1 LANGUAGES CXX
         DESCRIPTION "Lightweight native system monitor for Perspicio OS")
 
 set(CMAKE_CXX_STANDARD 17)

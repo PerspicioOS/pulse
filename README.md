@@ -1,6 +1,6 @@
 # Pulse
 
-Monitor de sistema nativo do **Perspicio OS** (versão 0.1.0), feito para gastar o mínimo.
+Monitor de sistema nativo do **Perspicio OS** (versão 0.1.1), feito para gastar o mínimo.
 C++17, Qt 6, QML e Perspicio UI. Licença MIT.
 
 ![Visão geral](docs/imagens/visao-geral.png)
@@ -11,7 +11,7 @@ Precisa do Perspicio UI (`qml6-module-perspicio-ui`), já usado pelos outros apl
 
 ```sh
 ./build-deb.sh                          # instala o necessário para compilar e gera o .deb
-sudo apt install ../pulse_0.1.0_amd64.deb
+sudo apt install ../pulse_0.1.1_amd64.deb
 ```
 
 Só compilar e testar: `./build.sh` (abre com `./build.sh --run`). O Monitor do Sistema do KDE não é
