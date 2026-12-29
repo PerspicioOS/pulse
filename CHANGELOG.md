@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-29
+
+- Inclui os metadados AppStream: descrição e recursos aparecem na PStore. Sem mudanças no aplicativo.
+
 ## 0.1.1 — 2026-12-23
 
 - Automated Debian builds and cryptographically verified build provenance.

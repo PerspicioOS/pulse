@@ -1,3 +1,9 @@
+pulse (0.1.2) unstable; urgency=medium
+
+  * Inclui os metadados AppStream: descrição e recursos aparecem na PStore.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Tue, 29 Dec 2026 13:45:00 -0300
+
 pulse (0.1.1) unstable; urgency=medium
 
   * Automated Debian builds and cryptographically verified build

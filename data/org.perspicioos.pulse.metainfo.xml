@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Perspicio OS -->
+<component type="desktop-application">
+  <id>org.perspicioos.pulse</id>
+  <launchable type="desktop-id">pulse.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Pulse</name>
+  <summary>Lightweight system monitor for Perspicio OS</summary>
+  <summary xml:lang="pt-BR">Monitor de sistema leve do Perspicio OS</summary>
+  <developer id="org.perspicioos">
+    <name>Perspicio OS</name>
+  </developer>
+  <description>
+    <p>Pulse shows what your computer is doing while using as little of it as possible.</p>
+    <p xml:lang="pt-BR">O Pulse mostra o que o computador está fazendo e gasta o mínimo para isso.</p>
+    <ul>
+      <li>Overview of processor, memory, disk and network</li>
+      <li xml:lang="pt-BR">Visão geral de processador, memória, disco e rede</li>
+      <li>Processes with search, sorting and grouping by application</li>
+      <li xml:lang="pt-BR">Processos com pesquisa, ordenação e agrupamento por aplicativo</li>
+      <li>Ends your own processes, always with confirmation</li>
+      <li xml:lang="pt-BR">Encerra os seus processos, sempre com confirmação</li>
+      <li>Performance, storage and system information</li>
+      <li xml:lang="pt-BR">Desempenho, armazenamento e informações do sistema</li>
+      <li>No telemetry and no internet access</li>
+      <li xml:lang="pt-BR">Sem telemetria e sem acesso à internet</li>
+    </ul>
+  </description>
+  <categories>
+    <category>System</category>
+    <category>Monitor</category>
+  </categories>
+  <url type="homepage">https://github.com/PerspicioOS/pulse</url>
+  <url type="bugtracker">https://github.com/PerspicioOS/pulse/issues</url>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>pulse</binary>
+  </provides>
+  <releases>
+    <release version="0.1.2" date="2026-12-29"/>
+    <release version="0.1.1" date="2026-12-23"/>
+    <release version="0.1.0" date="2026-12-21"/>
+  </releases>
+</component>

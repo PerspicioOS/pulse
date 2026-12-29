@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(Pulse VERSION 0.1.1 LANGUAGES CXX
+project(Pulse VERSION 0.1.2 LANGUAGES CXX
         DESCRIPTION "Lightweight native system monitor for Perspicio OS")
 
 set(CMAKE_CXX_STANDARD 17)
@@ -70,6 +70,7 @@ target_link_libraries(pulse PRIVATE pulseui pulseuiplugin)
 # ---------- Instalação ----------
 install(TARGETS pulse RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES data/pulse.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.perspicioos.pulse.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 install(FILES assets/icons/pulse.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 
 # ---------- Testes ----------
