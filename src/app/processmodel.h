@@ -38,6 +38,8 @@ public:
 
     void update(std::vector<ProcessInfo> processes);
     void clear();
+    // Seleciona este processo assim que a lista chegar (pulse --process)
+    void show(int pid);
     void setOptions(Memory memory, bool grouped, bool kernel);
 
     QString search() const { return m_search; }
@@ -61,6 +63,7 @@ public:
 signals:
     void viewChanged();
     void selectionChanged();
+    void revealed(int row);     // a linha pedida por show(): a lista rola até ela
 
 private:
     struct Row
@@ -97,6 +100,8 @@ private:
     Memory m_memory = Rss;
     bool m_grouped = false, m_kernel = false;
     ProcessKey m_selected;
+    int m_wanted = 0;           // PID pedido por show(), até aparecer
+    int m_reveals = 0;
     QString m_selectedApp;
     std::vector<ProcessKey> m_ending;
     QString m_endingName;

@@ -9,6 +9,7 @@ Exec=pulse
 TryExec=pulse
 Icon=pulse
 Terminal=false
+X-Perspicio-ShowProcess=true
 StartupNotify=true
 StartupWMClass=pulse
 Categories=System;Monitor;

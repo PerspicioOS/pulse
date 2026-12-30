@@ -38,6 +38,12 @@
     <binary>pulse</binary>
   </provides>
   <releases>
+    <release version="0.1.3" date="2026-12-30">
+      <description>
+        <p>Opens on a given process when another application asks.</p>
+        <p xml:lang="pt-BR">Abre já em um processo quando outro aplicativo pede.</p>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-12-29"/>
     <release version="0.1.1" date="2026-12-23"/>
     <release version="0.1.0" date="2026-12-21"/>

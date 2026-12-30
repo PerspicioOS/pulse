@@ -47,13 +47,35 @@ void ProcessModel::update(std::vector<ProcessInfo> processes)
 {
     m_all = std::move(processes);
     m_ready = true;
-    rebuild();
+    if (m_wanted > 0) {
+        const auto found = std::find_if(m_all.cbegin(), m_all.cend(), [this](const ProcessInfo &p) { return p.key.pid == m_wanted; });
+        if (found != m_all.cend()) {
+            m_selected = found->key;
+            m_selectedApp.clear();
+            if (m_grouped && !found->appId.isEmpty())
+                m_expanded.insert(found->appId);     // dentro do grupo, ele só aparece com o grupo aberto
+            m_reveals = 2;                           // a ordem muda quando a segunda leitura mede a CPU
+        }
+        m_wanted = 0;
+        rebuild();
+        emit selectionChanged();
+    } else {
+        rebuild();
+    }
+    if (m_reveals > 0) {
+        --m_reveals;
+        if (const int row = selectedRow(); row >= 0)
+            emit revealed(row);
+    }
 }
+
+void ProcessModel::show(int pid) { m_wanted = pid; }
 
 void ProcessModel::clear()
 {
     m_all = {};
     m_ready = false;
+    m_wanted = m_reveals = 0;
     apply({});
     m_rows.shrink_to_fit();
     clearSelection();

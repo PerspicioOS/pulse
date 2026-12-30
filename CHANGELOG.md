@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-30
+
+- `pulse --process <PID>` abre em Processos com o processo selecionado. O `.desktop` declara `X-Perspicio-ShowProcess=true`, para outros aplicativos saberem que podem pedir.
+
 ## 0.1.2 — 2026-12-29
 
 - Inclui os metadados AppStream: descrição e recursos aparecem na PStore. Sem mudanças no aplicativo.

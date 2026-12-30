@@ -20,7 +20,8 @@ using namespace Qt::StringLiterals;
 
 Q_IMPORT_QML_PLUGIN(PulsePlugin)
 
-static int commandLine(int argc, char *argv[])
+// Devolve o código de saída; -1 = abrir a janela, com o processo pedido em *pid
+static int commandLine(int argc, char *argv[], int *pid)
 {
     // --help e --version funcionam sem tela
     QCoreApplication core(argc, argv);
@@ -31,7 +32,8 @@ static int commandLine(int argc, char *argv[])
                                      "CPU, memória, disco, rede e processos. Funciona sem internet."_s);
     const QCommandLineOption help({u"h"_s, u"help"_s}, u"Mostra esta ajuda e sai."_s);
     const QCommandLineOption version({u"v"_s, u"version"_s}, u"Mostra a versão e sai."_s);
-    parser.addOptions({help, version});
+    const QCommandLineOption process(u"process"_s, u"Abre em Processos, com este processo selecionado."_s, u"PID"_s);
+    parser.addOptions({help, version, process});
     if (!parser.parse(core.arguments()) || !parser.positionalArguments().isEmpty()) {
         const QString what = parser.positionalArguments().isEmpty() ? parser.errorText()
             : u"argumento desconhecido: "_s + parser.positionalArguments().constFirst();
@@ -42,6 +44,15 @@ static int commandLine(int argc, char *argv[])
         QTextStream(stdout) << parser.helpText();
     else if (parser.isSet(version))
         QTextStream(stdout) << "pulse " PULSE_VERSION "\n";
+    else if (parser.isSet(process)) {
+        bool number = false;
+        *pid = parser.value(process).toInt(&number);
+        if (!number || *pid <= 0) {
+            QTextStream(stderr) << "pulse: PID inválido: " << parser.value(process) << "\n";
+            return 2;
+        }
+        return -1;
+    }
     return 0;
 }
 
@@ -53,8 +64,12 @@ static void preferEnv(const char *name, const char *value)
 
 int main(int argc, char *argv[])
 {
-    if (argc > 1 && !(argc == 3 && QByteArrayView(argv[1]) == "-platform"))
-        return commandLine(argc, argv);
+    int pid = 0;
+    if (argc > 1 && !(argc == 3 && QByteArrayView(argv[1]) == "-platform")) {
+        const int code = commandLine(argc, argv, &pid);
+        if (code >= 0)
+            return code;
+    }
     if (::geteuid() == 0) {
         QTextStream(stderr) << "O Pulse não deve ser aberto como administrador (root).\n";
         return 1;
@@ -87,6 +102,10 @@ int main(int argc, char *argv[])
     const QString bench = qEnvironmentVariable("PULSE_BENCH");   // seção a medir (tests/bench.sh)
     if (!bench.isEmpty())
         monitor.setPage(bench);
+    if (pid > 0) {
+        monitor.setPage(u"processes"_s);
+        monitor.processes()->show(pid);
+    }
 
     QQmlApplicationEngine engine;
     engine.addImageProvider(u"glyph"_s, new GlyphProvider);

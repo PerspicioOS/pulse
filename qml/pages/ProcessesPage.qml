@@ -15,6 +15,12 @@ Item {
     readonly property var chosen: model.selection
     readonly property bool hasChosen: chosen.name !== undefined
 
+    Connections {
+        target: page.model
+        // No centro: na beira, a próxima mudança de ordem já o tiraria da vista
+        function onRevealed(row) { list.positionViewAtIndex(row, ListView.Center) }
+    }
+
     // Espaço da seta que abre um grupo; sem agrupamento, não existe
     readonly property int indent: Settings.grouped ? 34 : 12
     // Larguras das colunas (o nome ocupa o que sobra)

@@ -425,6 +425,38 @@ private slots:
         QCOMPARE(reset.size(), 0);
     }
 
+    void showOneProcess()
+    {
+        ProcessModel m;
+        QSignalSpy revealed(&m, &ProcessModel::revealed);
+        std::vector<ProcessInfo> list{fake(1, u"a"_s, 9, 100), fake(2, u"b"_s, 5, 100, u"app"_s), fake(3, u"c"_s, 3, 100, u"app"_s)};
+        m.show(2);
+        QVERIFY(m.selection().isEmpty());
+        m.update(list);
+        QCOMPARE(m.selection().value(u"pid"_s).toInt(), 2);
+        QCOMPARE(revealed.size(), 1);
+        QCOMPARE(revealed.at(0).at(0).toInt(), 1);
+        // A CPU medida na segunda leitura muda a ordem: a linha é mostrada de novo, e só mais essa vez
+        list[1].cpu = 50;
+        m.update(list);
+        m.update(list);
+        QCOMPARE(revealed.size(), 2);
+        QCOMPARE(revealed.at(1).at(0).toInt(), 0);
+        // Dentro de um grupo
+        ProcessModel grouped;
+        grouped.setOptions(ProcessModel::Rss, true, false);
+        grouped.show(3);
+        grouped.update(list);
+        QCOMPARE(names(grouped), (QStringList{u"app"_s, u"b"_s, u"c"_s, u"a"_s}));
+        QCOMPARE(grouped.selectedRow(), 2);
+        // Terminou antes de a lista chegar
+        ProcessModel gone;
+        gone.show(77);
+        gone.update(list);
+        QVERIFY(gone.selection().isEmpty());
+        QCOMPARE(gone.selectedRow(), -1);
+    }
+
     void groupsAndSearch()
     {
         ProcessModel m;
